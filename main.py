@@ -3,24 +3,37 @@ import json
 import time
 
 
-# 기존 3x3 예제
-pattern = [
-    [0, 1, 0],
-    [1, 1, 1],
-    [0, 1, 0]
-]
+# N×N Cross 또는 X 패턴 자동 생성
+def make_pattern(n, shape):
+    if not isinstance(n, int) or n < 1:
+        raise ValueError("N은 1 이상의 정수여야 합니다.")
 
-filter_cross = [
-    [0, 1, 0],
-    [1, 1, 1],
-    [0, 1, 0]
-]
+    if shape not in ("Cross", "X"):
+        raise ValueError("패턴 종류는 Cross 또는 X여야 합니다.")
 
-filter_x = [
-    [1, 0, 1],
-    [0, 1, 0],
-    [1, 0, 1]
-]
+    matrix = []
+
+    for i in range(n):
+        row = []
+        for j in range(n):
+            row.append(0)
+        matrix.append(row)
+
+    for i in range(n):
+        if shape == "Cross":
+            matrix[n // 2][i] = 1
+            matrix[i][n // 2] = 1
+        else:
+            matrix[i][i] = 1
+            matrix[i][n - 1 - i] = 1
+
+    return matrix
+
+
+# 자동 생성한 3x3 예제
+pattern = make_pattern(3, "Cross")
+filter_cross = make_pattern(3, "Cross")
+filter_x = make_pattern(3, "X")
 
 
 # MAC 연산 함수
@@ -320,6 +333,15 @@ def run_json_mode():
         average_ms = total_seconds / 100 * 1000
 
         print(f"{n}x{n} | N²={n*n} | 평균 MAC 시간: {average_ms:.6f} ms")
+
+    # 보너스 기능 확인: 5x5 패턴 자동 생성
+    print("\n보너스 확인: 5x5 패턴 자동 생성")
+
+    for shape in ("Cross", "X"):
+        print(f"{shape} 패턴:")
+
+        for row in make_pattern(5, shape):
+            print(row)
 
 
 # 실행할 모드 선택
