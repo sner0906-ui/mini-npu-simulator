@@ -157,6 +157,7 @@ def run_json_mode():
 
     pass_count = 0
     failed_cases = []
+    valid_cases = set()
 
     print("\nJSON 패턴과 필터 연결 및 MAC 점수")
 
@@ -231,6 +232,7 @@ def run_json_mode():
             continue
 
         print("  숫자 형식 검사: OK")
+        valid_cases.add(case_id)
 
         # MAC 점수 계산
         cross_score = mac(json_pattern, json_cross)
@@ -297,7 +299,13 @@ def run_json_mode():
             test_pattern = pattern
             test_filter = filter_cross
         else:
-            test_pattern = data["patterns"][f"size_{n}_2"]["input"]
+            benchmark_id = f"size_{n}_2"
+
+            if benchmark_id not in valid_cases:
+                print(f"{n}x{n} | 성능 측정 생략: 테스트 데이터 형식 오류")
+                continue
+
+            test_pattern = data["patterns"][benchmark_id]["input"]
             test_filter = data["filters"][f"size_{n}"]["cross"]
 
         total_seconds = 0
