@@ -156,6 +156,22 @@ def run_manual_mode():
     else:
         print("판정 결과: 필터 B")
 
+    # 모드 1 MAC 성능 측정
+    print("\n3x3 MAC 성능 측정 (각 필터 100회 평균)")
+
+    for name, selected_filter in (("A", filter_a), ("B", filter_b)):
+        total_seconds = 0
+
+        for i in range(100):
+            start = time.perf_counter()
+            mac(input_pattern, selected_filter)
+            end = time.perf_counter()
+
+            total_seconds += end - start
+
+        average_ms = total_seconds / 100 * 1000
+        print(f"필터 {name}: {average_ms:.6f} ms | N²=9")
+
 
 # 모드 2: JSON 자동 분석
 def run_json_mode():
