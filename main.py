@@ -47,6 +47,18 @@ def mac(pattern, filter_matrix):
     return total
 
 
+# 라벨을 Cross 또는 X로 통일하는 함수
+def normalize_label(label):
+    label = label.strip().lower()
+
+    if label in ("+", "cross"):
+        return "Cross"
+    elif label == "x":
+        return "X"
+    else:
+        return "UNKNOWN"
+
+
 # 모드 1: 사용자 직접 입력
 def run_manual_mode():
     print("\n3x3 십자가 패턴")
@@ -279,14 +291,7 @@ def run_json_mode():
             predicted = "X"
 
         # 예상 정답 라벨 통일
-        expected_raw = data["patterns"][case_id]["expected"].lower()
-
-        if expected_raw in ("+", "cross"):
-            expected = "Cross"
-        elif expected_raw == "x":
-            expected = "X"
-        else:
-            expected = "UNKNOWN"
+        expected = normalize_label(data["patterns"][case_id]["expected"])
 
         # PASS/FAIL 검증 및 집계
         if predicted == expected:
